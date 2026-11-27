@@ -27,6 +27,19 @@
   .hero small { display: block; font-size: 12px; opacity: .9; letter-spacing: .5px; text-transform: uppercase; }
   .hero b { display: block; font-size: 22px; margin: 2px 0 4px; }
   .hero span { font-size: 13px; opacity: .95; }
+  .two { display: flex; gap: 10px; margin-bottom: 12px; }
+  .mini { flex: 1; background: #fff; border-radius: 16px; padding: 14px 12px; text-align: center; }
+  .mini span { font-size: 30px; display: block; }
+  .mini b { display: block; font-size: 14px; margin-top: 4px; }
+  .mini small { color: #777; font-size: 12px; }
+  .hero.xmas { background: linear-gradient(135deg, #1e5a3a, #2f8a55 60%, #7fc79a); }
+  .ticket .hd.xmas { background: #1e5a3a; }
+  .dunehero { position: relative; border-radius: 18px; overflow: hidden; margin-bottom: 12px; background: #c98a3c; }
+  .dunehero img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+  .dunehero .ov { padding: 12px 14px; color: #fff; background: #1a1a1f; }
+  .dunehero .ov small { display: block; font-size: 11px; opacity: .9; letter-spacing: .5px; text-transform: uppercase; }
+  .dunehero .ov b { display: block; font-size: 20px; margin: 2px 0; }
+  .dunehero .ov span { font-size: 12px; opacity: .95; }
   .card { background: #fff; border-radius: 16px; padding: 14px 16px; margin-bottom: 12px; }
   .card h3 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .5px; color: #888; }
   .step { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; font-size: 14px; }
@@ -91,23 +104,65 @@
         <h3>Ce s-a întâmplat până acum</h3>
         <div class="step"><i>✓</i><span><b>Invitația la date</b><small>Acceptată de domnișoară. Șoferul încă nu și-a revenit.</small></span></div>
         <div class="step"><i>✓</i><span><b>Uber cu șofer cu lămâie</b><small>Cursă finalizată. Giratoriul luat cu emoții, domnișoara ajunsă acasă întreagă. Rating șofer: ⭐ 4.6 → 4.7</small></span></div>
-        <div class="step now"><i>3</i><span><b>Următorul episod</b><small>Un film pe ecran mare, cu nisip cât vezi cu ochii și fără niciun giratoriu.</small></span></div>
+        <div class="step now"><i>3</i><span><b>Următoarele episoade</b><small>Două propuneri de la șofer, una de iarnă și una cu nisip. Domnișoara alege zilele.</small></span></div>
       </div>
-      <div class="hero">
-        <div class="worm">🪱</div>
-        <small>Revine la cinema · 1–3 decembrie</small>
-        <b>Dune: Partea a II-a</b>
-        <span>166 min · subtitrat · înainte de Partea a III-a, care vine pe 18 decembrie. Ca să fim la zi cu Arrakis.</span>
+      <div class="two">
+        <div class="mini"><span>🎄</span><b>Târgul de Crăciun</b><small>weekendul ăsta</small></div>
+        <div class="mini"><span>🎬</span><b>Dune 2</b><small>1–3 decembrie</small></div>
       </div>
-      <p class="info" style="margin-bottom:12px;">Șoferul propune: mergem la Dune 2 la cinema, cu Uber cu șofer cu lămâie dus și întors, inclus.</p>
-      <button class="main" id="start">Alege ziua</button>
+      <p class="info" style="margin-bottom:12px;">Ambele cu Uber cu șofer cu lămâie, dus și întors, inclus.</p>
+      <button class="main" id="start">Vezi propunerile</button>
+    </div>
+  </div>
+
+  <div class="screen" id="sx">
+    <div class="top"><small>Date #1</small><b>🎄 Târgul de Crăciun</b></div>
+    <div class="scroll">
+      <span class="back" data-go="s1">‹ Înapoi</span>
+      <div class="hero xmas">
+        <div class="worm">🎡</div>
+        <small>West Side Christmas Market</small>
+        <b>Parcul Drumul Taberei</b>
+        <span>Patinoar, roată mare, labirint, Banca Zburătoare, 70 de căsuțe cu bunătăți și băuturi calde. Intrare liberă.</span>
+      </div>
+      <div class="card">
+        <h3>Ziua</h3>
+        <div class="chips" id="xdays">
+          <button class="chip on" data-d="Sâmbătă 28 nov">Sâmbătă 28 nov</button>
+          <button class="chip" data-d="Duminică 29 nov">Duminică 29 nov</button>
+        </div>
+        <p class="info" id="xconcert" style="margin-top:10px;"></p>
+      </div>
+      <div class="card">
+        <h3>Când?</h3>
+        <div class="chips" id="xtimes">
+          <button class="chip on" data-t="în timpul zilei">În timpul zilei</button>
+          <button class="chip" data-t="seara">Seara</button>
+        </div>
+        <p class="info" id="xtimehint" style="margin-top:10px;"></p>
+      </div>
+      <div class="card">
+        <h3>De știut</h3>
+        <ul class="chk">
+          <li><span>Vin fiert pentru domnișoară</span><span>✔</span></li>
+          <li><span>Vin fiert pentru șofer</span><span class="bad">nu, el e cu lămâie 🍋</span></li>
+          <li><span>Patinoar</span><span>șoferul merge ca în giratoriu ✔</span></li>
+          <li><span>Roata mare</span><span>✔</span></li>
+        </ul>
+      </div>
+      <button class="main" id="toDune">Mai departe, la Dune</button>
     </div>
   </div>
 
   <div class="screen" id="s2">
-    <div class="top"><small>Dune: Partea a II-a</small><b>Când și unde?</b></div>
+    <div class="top"><small>Date #2</small><b>🎬 Dune: Partea a II-a</b></div>
     <div class="scroll">
-      <span class="back" data-go="s1">‹ Înapoi</span>
+      <span class="back" data-go="sx">‹ Înapoi</span>
+      <div class="dunehero">
+        <img src="img/dune.jpg" alt="">
+        <div class="ov"><small>Revine la cinema · 1–3 decembrie</small><b>Dune: Partea a II-a</b><span>166 min · subtitrat · înainte de Partea a III-a din 18 decembrie</span></div>
+      </div>
+      <p class="info" style="margin-bottom:12px;">Șoferul a testat deja drumul prin dune. Fără giratorii, doar nisip.</p>
       <div class="card">
         <h3>Ziua</h3>
         <div class="chips" id="days">
@@ -148,7 +203,7 @@
           <li><span>Comentarii în timpul filmului</span><span>doar în șoaptă ✔</span></li>
         </ul>
       </div>
-      <button class="main" id="confirm">Confirmă biletele</button>
+      <button class="main" id="confirm">Confirmă ambele date-uri</button>
       <button id="cancel">Anulează</button>
       <p class="hint" id="hint"></p>
     </div>
@@ -158,10 +213,20 @@
     <div class="scroll">
       <div class="done">
         <div class="big">🍿</div>
-        <h2>Bilete confirmate</h2>
-        <p class="sub">We have a movie date 🫶</p>
+        <h2>Două date-uri confirmate</h2>
+        <p class="sub">We have dates 🫶</p>
         <div class="ticket">
-          <div class="hd"><small>Cinema cu șofer</small><b>Dune: Partea a II-a</b></div>
+          <div class="hd xmas"><small>Date #1</small><b>🎄 Târgul de Crăciun</b></div>
+          <div class="bd">
+            <div><small>Ziua</small><span id="xday"></span></div>
+            <div><small>Când</small><span id="xtime"></span></div>
+            <div><small>Unde</small><span>Parcul Drumul Taberei</span></div>
+            <div><small>Vin fiert</small><span>doar domnișoara</span></div>
+          </div>
+          <div class="bc" id="bc2"></div>
+        </div>
+        <div class="ticket">
+          <div class="hd"><small>Date #2</small><b>🎬 Dune: Partea a II-a</b></div>
           <div class="bd">
             <div><small>Ziua</small><span id="tday"></span></div>
             <div><small>Ora</small><span id="thour"></span></div>
@@ -172,7 +237,7 @@
           </div>
           <div class="bc" id="bc"></div>
         </div>
-        <p class="info">Șoferul vine să o ia pe domnișoară de la muncă, sau de unde zice ea. Detaliile, pe mesaj.</p>
+        <p class="info">Șoferul vine să o ia pe domnișoară de unde zice ea, de ambele dăți. Detaliile, pe mesaj.</p>
       </div>
     </div>
   </div>
@@ -182,7 +247,7 @@
 <script>
   const LOG_URL = "https://ntfy.sh/sofer-vai-vai-9725e84065ea";
   function log(title, msg) {
-    fetch(LOG_URL, { method: "POST", keepalive: true, headers: { "Title": "Dune: " + title, "Tags": "clapper" }, body: msg || title }).catch(() => {});
+    fetch(LOG_URL, { method: "POST", keepalive: true, headers: { "Title": "Dune: " + title, "Tags": "christmas_tree,clapper" }, body: msg || title }).catch(() => {});
   }
   log("a deschis pagina");
 
@@ -202,7 +267,21 @@
     document.querySelector("#" + id + " .scroll").scrollTop = 0;
   }
   document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => go(b.dataset.go)));
-  document.getElementById("start").addEventListener("click", () => go("s2"));
+  document.getElementById("start").addEventListener("click", () => go("sx"));
+  const CONCERT = { "Sâmbătă 28 nov": "Pe scenă, la 20:00: Cezar Ouatu. Târgul e deschis 11:00–22:00.", "Duminică 29 nov": "Pe scenă, la 20:00: Oigăn. Târgul e deschis 11:00–22:00." };
+  const TIMEHINT = { "în timpul zilei": "Lumină, patinoar, roată mare, mai puțină lume.", "seara": "Luminițe, concert la 20:00, vin fiert. Șoferul, ceai." };
+  let xday = "Sâmbătă 28 nov", xtime = "în timpul zilei";
+  const xconcert = document.getElementById("xconcert"), xtimehint = document.getElementById("xtimehint");
+  xconcert.textContent = CONCERT[xday]; xtimehint.textContent = TIMEHINT[xtime];
+  document.querySelectorAll("#xdays .chip").forEach(c => c.addEventListener("click", () => {
+    document.querySelectorAll("#xdays .chip").forEach(x => x.classList.remove("on"));
+    c.classList.add("on"); xday = c.dataset.d; xconcert.textContent = CONCERT[xday]; log("targ: a ales ziua", xday);
+  }));
+  document.querySelectorAll("#xtimes .chip").forEach(c => c.addEventListener("click", () => {
+    document.querySelectorAll("#xtimes .chip").forEach(x => x.classList.remove("on"));
+    c.classList.add("on"); xtime = c.dataset.t; xtimehint.textContent = TIMEHINT[xtime]; log("targ: a ales momentul", xtime);
+  }));
+  document.getElementById("toDune").addEventListener("click", () => { log("targ: merge mai departe cu", xday + ", " + xtime); go("s2"); });
 
   const showsEl = document.getElementById("shows");
   const toseats = document.getElementById("toseats");
@@ -212,7 +291,7 @@
       const d = document.createElement("div");
       d.className = "show" + (pick === i ? " on" : "");
       d.innerHTML = `<span class="h">${s[0]}</span><span class="n">Cinema City ${s[1]}<small>${NOTE[s[2]]}</small></span><span class="f ${s[2] === "IMAX" ? "imax" : s[2] === "4DX" ? "dx" : ""}">${s[2]}</span>`;
-      d.addEventListener("click", () => { pick = i; renderShows(); toseats.disabled = false; log("a ales", DAYS[day] + " " + s[0] + " " + s[1] + " " + s[2]); });
+      d.addEventListener("click", () => { pick = i; renderShows(); toseats.disabled = false; log("dune: a ales", DAYS[day] + " " + s[0] + " " + s[1] + " " + s[2]); });
       showsEl.appendChild(d);
     });
   }
@@ -254,12 +333,13 @@
     cancel.classList.remove("shake"); void cancel.offsetWidth; cancel.classList.add("shake");
   });
 
-  const bc = document.getElementById("bc");
-  for (let i = 0; i < 60; i++) { const b = document.createElement("i"); b.style.width = (Math.random() * 3 + 1) + "px"; bc.appendChild(b); }
+  ["bc", "bc2"].forEach(id => { const bc = document.getElementById(id); for (let i = 0; i < 60; i++) { const b = document.createElement("i"); b.style.width = (Math.random() * 3 + 1) + "px"; bc.appendChild(b); } });
   document.getElementById("confirm").addEventListener("click", () => {
     const s = SHOWS[day][pick];
     cancel.style.display = "none";
-    log("A CONFIRMAT biletele", DAYS[day] + " " + s[0] + " · " + s[1] + " " + s[2]);
+    log("A CONFIRMAT AMBELE DATE-URI", "Targ: " + xday + ", " + xtime + " · Dune: " + DAYS[day] + " " + s[0] + " " + s[1] + " " + s[2]);
+    document.getElementById("xday").textContent = xday;
+    document.getElementById("xtime").textContent = xtime;
     document.getElementById("tday").textContent = DAYS[day];
     document.getElementById("thour").textContent = s[0];
     document.getElementById("tcin").textContent = "Cinema City " + s[1] + " · " + s[2];
