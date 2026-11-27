@@ -197,7 +197,6 @@
         <h3>Incluse</h3>
         <ul class="chk">
           <li><span>Popcorn la alegerea domnișoarei</span><span>✔</span></li>
-          <li><span>Rândul F, locurile 5 și 6, lângă</span><span>✔</span></li>
           <li><span>Uber cu șofer cu lămâie, dus-întors</span><span>✔</span></li>
           <li><span>Giratorii pe drum</span><span class="bad">1, cu emoții ⚠️</span></li>
           <li><span>Comentarii în timpul filmului</span><span>doar în șoaptă ✔</span></li>
@@ -231,7 +230,7 @@
             <div><small>Ziua</small><span id="tday"></span></div>
             <div><small>Ora</small><span id="thour"></span></div>
             <div><small>Cinema</small><span id="tcin"></span></div>
-            <div><small>Locuri</small><span>F5 · F6</span></div>
+            <div><small>Locuri</small><span>unul lângă altul</span></div>
             <div><small>Transport</small><span>Uber, șofer cu lămâie</span></div>
             <div><small>Comandat de</small><span>Șoferul</span></div>
           </div>
@@ -312,7 +311,7 @@
   }
   toseats.addEventListener("click", () => {
     const s = SHOWS[day][pick];
-    document.getElementById("sum").innerHTML = `<b>${DAYS[day]}, ora ${s[0]}</b><br>Cinema City ${s[1]} · ${s[2]} · 166 min<br>Două locuri, rândul F. Șoferul ia loc pe partea cu lămâia.`;
+    document.getElementById("sum").innerHTML = `<b>${DAYS[day]}, ora ${s[0]}</b><br>Cinema City ${s[1]} · ${s[2]} · 166 min<br>Două locuri, unul lângă altul. Șoferul ia loc pe partea cu lămâia.`;
     go("s3");
   });
 
